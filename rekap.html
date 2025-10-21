@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Kehadiran - Absensi</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251021-final-fix">
+    <link rel="icon" href="https://i.imgur.com/7nRTJ42.png" type="image/png">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-logo-container">
+                <img src="https://i.imgur.com/7nRTJ42.png" alt="Logo SMK Widya Utama" class="header-logo">
+            </div>
+            <div>
+                <h1>Laporan Kehadiran</h1>
+                <p>Rekapitulasi absensi siswa.</p>
+            </div>
+            <a href="#" class="logout-btn header-logout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </a>
+        </header>
+
+        <main class="app-main">
+            <!-- Filter Laporan -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Filter Laporan</h2>
+                </div>
+                <div class="form-group">
+                    <label for="rekap-periode-filter">Pilih Periode</label>
+                    <select id="rekap-periode-filter">
+                        <option value="bulanan">Bulanan</option>
+                        <option value="tahunan">Tahunan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rekap-tahun-filter">Pilih Tahun</label>
+                    <select id="rekap-tahun-filter"></select>
+                </div>
+                <div id="bulan-filter-container" class="form-group">
+                    <label for="rekap-bulan-filter">Pilih Bulan</label>
+                    <select id="rekap-bulan-filter"></select>
+                </div>
+                <div class="form-group">
+                    <label for="rekap-kelas-filter">Pilih Kelas</label>
+                    <select id="rekap-kelas-filter"></select>
+                </div>
+                <button id="lihat-rekap-btn" class="btn">Tampilkan Laporan</button>
+            </div>
+
+            <div id="hasil-rekap-container" class="card" style="display: none;">
+                <div class="card-header">
+                    <h2>Hasil Rekapitulasi</h2>
+                    <button id="download-excel-btn" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Excel
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NIS</th>
+                                <th>Nama</th>
+                                <th>Hadir</th>
+                                <th>Telat</th>
+                                <th>Sakit/Izin</th>
+                                <th>Alpha</th>
+                                <th>Kehadiran (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekap-table-body">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="chart-container" style="margin-top: 2rem;">
+                    <canvas id="rekapChart"></canvas>
+                </div>
+            </div>
+             <div id="rekap-placeholder" class="card card-placeholder">
+                <p>Silakan pilih filter untuk menampilkan laporan.</p>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2025 SMK Widya Utama</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- Libraries -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Aplikasi -->
+    <script src="assets/js/firebase.js?v=20251021-final-fix"></script>
+    <script src="assets/js/main.js?v=20251021-final-fix"></script>
+    <script src="assets/js/rekap.js?v=20251021-final-fix"></script>
+
+</body>
+</html>
+

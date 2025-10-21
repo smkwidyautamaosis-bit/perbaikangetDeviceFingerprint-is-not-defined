@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Akun Siswa - Admin</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251021-gen">
+    <link rel="icon" href="https://i.imgur.com/7nRTJ42.png" type="image/png">
+    <style>
+        .progress-bar-container {
+            width: 100%;
+            background-color: var(--border-color);
+            border-radius: var(--radius-s);
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 20px;
+            background: var(--primary-gradient);
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: width 0.3s ease-in-out;
+        }
+        #log-container {
+            margin-top: 1.5rem;
+            background-color: #2d2d2d;
+            color: #f0f0f0;
+            padding: 1rem;
+            border-radius: var(--radius-m);
+            height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+        }
+        #log-container div {
+            padding: 2px 0;
+            border-bottom: 1px solid #444;
+        }
+        .log-success { color: #73e79c; }
+        .log-error { color: #ff7b7b; }
+        .log-info { color: #80bfff; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <a href="admin.html" class="header-logout-btn" style="margin-left: 0; margin-right: 16px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </a>
+            <div>
+                <h1>Generator Akun Siswa</h1>
+                <p>Buat akun login massal</p>
+            </div>
+            <a href="#" class="logout-btn header-logout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </a>
+        </header>
+
+        <main class="app-main">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Buat Akun Login untuk Semua Siswa</h2>
+                </div>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">
+                    Sistem akan membaca data dari koleksi 'siswa', lalu membuat akun login di Firebase Authentication dan data pengguna di koleksi 'users' secara otomatis.
+                </p>
+                <div class="form-group">
+                    <label for="default-password">Password Default untuk Semua Siswa</label>
+                    <input type="text" id="default-password" value="smkwu2025">
+                </div>
+                <button id="start-generation-btn" class="btn">Mulai Proses Pembuatan Akun</button>
+                
+                <div id="progress-container" style="display: none; margin-top: 1.5rem;">
+                    <p id="progress-status">Memulai...</p>
+                    <div class="progress-bar-container">
+                        <div id="progress-bar" class="progress-bar">0%</div>
+                    </div>
+                </div>
+
+                <div id="log-container" style="display: none;"></div>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2025 SMK Widya Utama</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script src="assets/js/firebase.js?v=20251021-gen"></script>
+    <script src="assets/js/main.js?v=20251021-gen"></script>
+    <script src="assets/js/generate-users.js?v=20251021-gen"></script>
+</body>
+</html>

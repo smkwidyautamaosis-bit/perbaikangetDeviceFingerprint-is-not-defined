@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistik Absensi - Absensi</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251021-final-fix">
+    <link rel="icon" href="https://i.imgur.com/7nRTJ42.png" type="image/png">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-logo-container">
+                <img src="https://i.imgur.com/7nRTJ42.png" alt="Logo SMK Widya Utama" class="header-logo">
+            </div>
+            <div>
+                <h1>Statistik Absensi</h1>
+                <p>Analisis kehadiran siswa per bulan.</p>
+            </div>
+            <a href="#" class="logout-btn header-logout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </a>
+        </header>
+
+        <main class="app-main">
+            <!-- Filter Statistik -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Filter Statistik</h2>
+                </div>
+                <div class="form-group">
+                    <label for="stats-tahun-filter">Pilih Tahun</label>
+                    <select id="stats-tahun-filter"></select>
+                </div>
+                 <div class="form-group">
+                    <label for="stats-bulan-filter">Pilih Bulan</label>
+                    <select id="stats-bulan-filter"></select>
+                </div>
+                <div class="form-group">
+                    <label for="stats-kelas-filter">Pilih Kelas</label>
+                    <select id="stats-kelas-filter"></select>
+                </div>
+                <button id="lihat-statistik-btn" class="btn">Tampilkan Statistik</button>
+            </div>
+            
+            <div id="hasil-statistik-container" style="display: none;">
+                 <div class="card">
+                    <div class="card-header">
+                        <h3>🥇 Kehadiran Tercepat</h3>
+                    </div>
+                    <h4 id="fastest-list-subtitle" class="stats-subtitle"></h4>
+                    <ul id="fastest-list" class="leaderboard-list">
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>⏰ Paling Sering Terlambat</h3>
+                    </div>
+                    <h4 id="most-late-subtitle" class="stats-subtitle"></h4>
+                     <ul id="most-late-list" class="stats-list">
+                    </ul>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2025 SMK Widya Utama</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <!-- Aplikasi -->
+    <script src="assets/js/firebase.js?v=20251021-final-fix"></script>
+    <script src="assets/js/main.js?v=20251021-final-fix"></script>
+    <script src="assets/js/statistik.js?v=20251021-final-fix"></script>
+</body>
+</html>
+

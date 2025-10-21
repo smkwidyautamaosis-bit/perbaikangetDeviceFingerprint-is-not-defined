@@ -1,0 +1,119 @@
+/* ========== style-modern-fix.css ========== */
+/* color variables */
+:root{
+  --grad-1: #03045e;
+  --grad-2: #0077b6;
+  --grad-3: #00b4d8;
+  --accent: #48cae4;
+  --text-dark: #0f1724; /* untuk konten di latar terang */
+  --muted: #6b7280;
+}
+
+/* Global text color for content (safe contrast) */
+body, .main-content, .card, p, td, th {
+  color: var(--text-dark);
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Header gradient (use on top header) */
+.site-header {
+  background: linear-gradient(135deg, var(--grad-1), var(--grad-2), var(--grad-3));
+  color: #ffffff;
+  box-shadow: 0 6px 22px rgba(2,6,23,0.12);
+}
+
+/* Footer: ensure legible by using semi-opaque backing + centered text */
+.site-footer {
+  background: rgba(255,255,255,0.90); /* light backing so text is always readable */
+  color: #222428; /* high contrast dark text */
+  text-align: center;
+  padding: 18px 12px;
+  font-size: 14px;
+  border-top: 1px solid rgba(15,23,36,0.04);
+  position: relative;
+  z-index: 5;
+  margin-top: auto; /* Memastikan footer menempel di bawah */
+}
+
+/* If footer sits on dark background, force a subtle backdrop */
+.footer-overlay {
+  backdrop-filter: blur(6px);
+}
+
+/* Card styling (glassmorphism-lite) */
+.card {
+  background: rgba(255,255,255,0.85);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(11,22,40,0.08);
+  padding: 22px;
+}
+
+/* Buttons: primary gradient */
+.btn-primary {
+  display:inline-block;
+  background: linear-gradient(135deg, #0077b6, #00b4d8);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.03);
+  box-shadow: 0 8px 24px rgba(0, 120, 200, 0.14);
+  color: #fff;
+}
+
+/* Input focus */
+input[type="password"], input[type="text"], input[type="number"], select {
+  border: 1px solid rgba(15,23,36,0.08);
+  padding: 14px;
+  border-radius: 8px;
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(72,202,228,0.12);
+}
+
+/* QR size constraint: ditambahkan .qr-code-img agar sesuai dengan class yang digenerate JS */
+.qr-img, .qr-code, canvas.qr, img.qr, .qr-code-img {
+  width: 72px !important;
+  height: 72px !important;
+  max-width: 72px !important;
+  max-height: 72px !important;
+  object-fit: contain;
+  display: block;
+  margin: 0; /* Dihapus auto agar sejajar kiri */
+}
+
+/* Smaller QR on mobile */
+@media (max-width: 600px) {
+  .qr-img, .qr-code, canvas.qr, img.qr, .qr-code-img {
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+  }
+}
+
+/* Table layout niceties */
+.table .td, .table .th {
+  vertical-align: middle;
+  padding: 14px 18px;
+}
+
+/* Ensure headings on gradient header are white & visible */
+.header-title, .site-header h1, .site-header .app-nav a {
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.16);
+}
+
+/* subtle background glow so content never looks flat */
+.page-bg {
+  background: linear-gradient(180deg, #ade8f4 0%, #caf0f8 100%);
+}

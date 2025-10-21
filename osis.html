@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor OSIS - Absensi</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251021-final-fix">
+    <link rel="icon" href="https://i.imgur.com/7nRTJ42.png" type="image/png">
+    <style>
+        /* Gaya spesifik untuk halaman OSIS */
+        .summary-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+        .summary-card { background-color: var(--background-white); border-radius: var(--radius-m); padding: 20px; text-align: center; border: 1px solid var(--border-color); }
+        .summary-card h3 { font-size: 2.5rem; margin: 0; color: var(--text-dark); }
+        .summary-card p { margin: 0; color: var(--text-light); font-weight: 500; }
+        .schedule-card { background-color: var(--background-light); border: 1px solid var(--border-color); border-radius: var(--radius-m); padding: 20px; margin-bottom: 24px; }
+        .schedule-header { text-align: center; margin-bottom: 16px; }
+        .schedule-header h2 { font-size: 1.2rem; color: var(--text-dark); margin: 0; }
+        .schedule-header p { font-size: 0.9rem; color: var(--text-light); }
+        .schedule-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .schedule-list li { background-color: var(--background-white); padding: 8px 16px; border-radius: 99px; font-weight: 600; color: var(--primary-purple-dark); box-shadow: 0 4px 10px var(--shadow-color); }
+        
+        /* Gaya untuk hasil pencarian */
+        #search-results { margin-top: 1rem; max-height: 250px; overflow-y: auto; }
+        .search-result-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-item p { margin: 0; }
+        .search-result-item .nama { font-weight: 600; }
+        .search-result-item .kelas { font-size: 0.8rem; color: var(--text-light); }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-logo-container">
+                <img src="https://i.imgur.com/7nRTJ42.png" alt="Logo SMK Widya Utama" class="header-logo">
+            </div>
+            <div>
+                <h1>Dasbor Petugas Jaga</h1>
+                <p>Selamat Bertugas!</p>
+            </div>
+            <a href="#" class="logout-btn header-logout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </a>
+        </header>
+
+        <main class="app-main">
+            <!-- Jadwal Petugas -->
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h2 id="schedule-day">Petugas Hari Ini</h2>
+                    <p id="schedule-info">Memuat jadwal...</p>
+                </div>
+                <ul id="schedule-list" class="schedule-list"></ul>
+            </div>
+
+            <!-- Ringkasan Kehadiran -->
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <h3 id="total-hadir">0</h3>
+                    <p>Total Hadir</p>
+                </div>
+                <div class="summary-card">
+                    <h3 id="total-telat">0</h3>
+                    <p>Total Telat</p>
+                </div>
+            </div>
+            
+            <!-- Aksi Cepat -->
+            <div class="card">
+                <div class="card-header"><h2>Aksi Cepat</h2></div>
+                <button id="lapor-insiden-btn" class="btn btn-secondary" style="width:100%;">Lapor Insiden</button>
+            </div>
+
+            <!-- Pencarian Siswa -->
+            <div class="card">
+                <div class="card-header"><h2>Absensi Manual Darurat</h2></div>
+                <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">
+                    Gunakan jika kartu QR siswa hilang atau rusak.
+                </p>
+                <div class="form-group">
+                    <input type="text" id="search-siswa-input" placeholder="Cari nama atau NIS siswa...">
+                </div>
+                <div id="search-results">
+                    <p style="text-align:center; color: var(--text-light);">Hasil pencarian akan muncul di sini.</p>
+                </div>
+            </div>
+
+            <!-- Pemindai QR Code -->
+            <div class="card" style="text-align: center;">
+                <div id="qr-reader"></div>
+                <p id="scan-result">Arahkan kamera untuk memulai</p>
+                <div class="actions" id="scan-actions" style="margin-top: 1.5rem;">
+                    <button id="start-scan-btn" class="btn">Mulai Pindai</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2025 SMK Widya Utama</p>
+        </footer>
+    </div>
+    
+    <!-- Modal Lapor Insiden (Awalnya tersembunyi) -->
+    <div id="insiden-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h2>Lapor Insiden Penting</h2>
+            <form id="insiden-form">
+                <div class="form-group">
+                    <label for="insiden-deskripsi">Deskripsi Insiden</label>
+                    <textarea id="insiden-deskripsi" rows="4" placeholder="Contoh: Siswa kelas X AP tidak memakai dasi." required></textarea>
+                </div>
+                <div class="actions">
+                    <button type="button" id="batal-insiden-btn" class="btn btn-secondary">Batal</button>
+                    <button type="submit" class="btn">Kirim Laporan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="success-popup" class="popup-overlay">
+        <div class="popup-card">
+            <div class="popup-icon">
+                <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="25" r="25" fill="#28a745"/><path d="M14 25.5L21 32.5L36 17.5" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2 id="popup-title">Berhasil</h2>
+            <p id="popup-message">Absensi siswa telah dicatat.</p>
+            <span>OK</span>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.0.9/dist/html5-qrcode.min.js"></script>
+    
+    <!-- Aplikasi -->
+    <script src="assets/js/firebase.js?v=20251021-final-fix"></script>
+    <script src="assets/js/main.js?v=20251021-final-fix"></script>
+    <script src="assets/js/scan.js?v=20251021-final-fix"></script>
+    <script src="assets/js/osis.js?v=20251021-final-fix"></script>
+</body>
+</html>

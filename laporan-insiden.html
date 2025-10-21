@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Insiden - Absensi</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251021-final-fix">
+    <link rel="icon" href="https://i.imgur.com/7nRTJ42.png" type="image/png">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-logo-container">
+                <img src="https://i.imgur.com/7nRTJ42.png" alt="Logo SMK Widya Utama" class="header-logo">
+            </div>
+            <div>
+                <h1>Laporan Insiden</h1>
+                <p>Catatan kejadian dari petugas jaga.</p>
+            </div>
+             <a href="#" class="logout-btn header-logout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </a>
+        </header>
+
+        <main class="app-main">
+            <div class="card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal & Waktu</th>
+                                <th>Pelapor</th>
+                                <th>Deskripsi Insiden</th>
+                            </tr>
+                        </thead>
+                        <tbody id="insiden-table-body">
+                            <!-- Data laporan akan dimuat di sini oleh JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2025 SMK Widya Utama</p>
+        </footer>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <!-- Aplikasi -->
+    <script src="assets/js/firebase.js?v=20251021-final-fix"></script>
+    <script src="assets/js/main.js?v=20251021-final-fix"></script>
+    <script src="assets/js/laporan-insiden.js?v=20251021-final-fix"></script>
+</body>
+</html>
+

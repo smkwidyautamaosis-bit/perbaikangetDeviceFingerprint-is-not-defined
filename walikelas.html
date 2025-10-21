@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Wali Kelas - Absensi</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251012-final-v2">
+    <link rel="icon" href="https://i.imgur.com/7nRTJ42.png" type="image/png">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-logo-container">
+                <img src="https://i.imgur.com/7nRTJ42.png" alt="Logo SMK Widya Utama" class="header-logo">
+            </div>
+            <div>
+                <h1 id="header-title">Dasbor Wali Kelas</h1>
+                <p id="header-subtitle">Manajemen Absensi Kelas</p>
+            </div>
+            <a href="#" class="logout-btn header-logout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </a>
+        </header>
+
+        <main class="app-main">
+            <!-- REKAP KEHADIRAN HARIAN BARU -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Rekap Kehadiran Kelas Hari Ini</h2>
+                </div>
+                <div class="table-container">
+                    <table id="rekap-walikelas-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Siswa</th>
+                                <th>Status</th>
+                                <th>Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekap-walikelas-tbody">
+                            <!-- Data akan dimuat oleh JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Kartu untuk Input Izin/Sakit Manual -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Input Izin/Sakit Manual</h2>
+                </div>
+                <form id="izin-sakit-form">
+                    <div class="form-group">
+                        <label for="siswa-select">Pilih Siswa</label>
+                        <select id="siswa-select" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal-input">Tanggal</label>
+                        <input type="date" id="tanggal-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status-select">Status</label>
+                        <select id="status-select" required>
+                            <option value="">-- Pilih Status --</option>
+                            <option value="Sakit">Sakit</option>
+                            <option value="Izin">Izin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="keterangan-input">Keterangan (Wajib)</label>
+                        <input type="text" id="keterangan-input" placeholder="Contoh: Info via telepon dari orang tua" required>
+                    </div>
+                    <button type="submit" class="btn">Simpan Absensi</button>
+                </form>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2025 SMK Widya Utama</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="assets/js/firebase.js?v=20251012-final"></script>
+    <script src="assets/js/main.js?v=20251012-final-v2"></script>
+    <script src="assets/js/walikelas.js?v=20251012-final-v2"></script>
+
+</body>
+</html>
+

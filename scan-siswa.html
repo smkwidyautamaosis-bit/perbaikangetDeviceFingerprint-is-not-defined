@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Absensi Siswa</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251021-gps-final">
+    <link rel="icon" href="https://i.imgur.com/7nRTJ42.png" type="image/png">
+    <style>
+        .status-container {
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: var(--radius-m);
+            margin-top: 1.5rem;
+            background-color: var(--background-light);
+        }
+        .status-text {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+        .status-text.error {
+            color: var(--error-color);
+        }
+        #scan-container {
+            display: none; /* Sembunyikan scanner di awal */
+        }
+        .student-info-card {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .student-info-card h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        .student-info-card p {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-logo-container">
+                <img src="https://i.imgur.com/7nRTJ42.png" alt="Logo SMK Widya Utama" class="header-logo">
+            </div>
+            <div>
+                <h1>Absensi Siswa</h1>
+                <p>Scan QR Code Sekolah</p>
+            </div>
+            <!-- PERBAIKAN DI SINI: Menambahkan nilai viewBox yang benar -->
+            <a href="#" class="logout-btn header-logout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </a>
+        </header>
+
+        <main class="app-main">
+            <!-- KARTU INFORMASI SISWA -->
+            <div class="card student-info-card">
+                <h1 id="student-name">Memuat nama...</h1>
+                <p id="student-class">Memuat kelas...</p>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <button id="start-scan-btn" class="btn" style="width:100%;">Mulai Scan Absensi</button>
+                
+                <div id="scan-container">
+                    <div id="qr-reader"></div>
+                </div>
+
+                <div id="status-container">
+                    <!-- Status pesan akan muncul di sini -->
+                </div>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2025 SMK Widya Utama</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    
+    <script src="assets/js/firebase.js?v=20251021-gps-final"></script>
+    <script src="assets/js/main.js?v=20251021-gps-final"></script>
+    <script src="assets/js/location.js?v=20251021-gps-final"></script>
+    <script src="assets/js/scan-siswa.js?v=20251021-gps-final"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Absensi SMK Widya Utama</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251021-final-fix">
+    <link rel="icon" href="https://i.imgur.com/7nRTJ42.png" type="image/png">
+    <style>
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #6A5AE0;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="auth-layout">
+
+    <div id="loader-container" style="display: none; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh;">
+        <div class="loader"></div>
+        <p style="margin-top: 1rem; color: var(--text-light);">Memeriksa sesi...</p>
+    </div>
+
+    <div id="form-container" style="display: block;">
+        <div class="auth-card">
+            <div class="auth-logo-container">
+                <img src="https://i.imgur.com/7nRTJ42.png" alt="Logo SMK Widya Utama" class="auth-logo">
+            </div>
+            
+            <div class="auth-header">
+                <h2>Selamat Datang</h2>
+                <p>Sistem Presensi Digital SMK Widya Utama</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email-input">Email</label>
+                    <input type="email" id="email-input" placeholder="Masukkan Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password-input">Password</label>
+                    <input type="password" id="password-input" placeholder="Masukkan Password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <!-- Aplikasi -->
+    <script src="assets/js/firebase.js?v=20251021-final-fix"></script>
+    <script src="assets/js/location.js?v=20251021-final-fix"></script> 
+    <script src="assets/js/login.js?v=20251021-final-fix"></script>
+
+</body>
+</html>
+
